@@ -49,6 +49,12 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^5.0.0
 
+  # 앱 아이콘: assets/icon.png 기준으로 모든 해상도 자동 생성
+  flutter_launcher_icons: ^0.14.4
+
+  # 스플래시 스크린: Android/iOS 네이티브 스플래시 자동 생성
+  flutter_native_splash: ^2.4.3
+
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
@@ -60,10 +66,9 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  # 아이콘·스플래시 소스 이미지 (패키지가 참조하며, 앱 실행 시 별도 로드하지 않음)
+  assets:
+    - assets/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -90,3 +95,21 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# ---------- 앱 아이콘 (flutter_launcher_icons) ----------
+# 사용법: assets/icon.png(1024x1024 권장) 준비 후 → dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon.png"
+  min_sdk_android: 21
+
+# ---------- 스플래시 스크린 (flutter_native_splash) ----------
+# 사용법: 설정 후 → dart run flutter_native_splash:create
+# 배경색 필수. 이미지 추가 시 image: "assets/splash.png" 넣고 명령어 다시 실행
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: "assets/splash.png"   # 스플래시 중앙 로고 사용 시 주석 해제 후 이미지 추가
+  android_12:
+    color: "#FFFFFF"
+    image: "assets/splash.png"

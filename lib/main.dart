@@ -1,9 +1,11 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 /// LG 볼트업 웹뷰 앱 진입점
+/// 웹(Chrome)에서는 WebView 미지원으로 안내 화면만 표시하여 디버거 타임아웃 방지
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const VoltUpApp());
@@ -22,7 +24,51 @@ class VoltUpApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
       ),
-      home: const VoltUpWebViewPage(),
+      // 웹(Chrome)에서는 WebView가 정상 동작하지 않으며 디버거 타임아웃이 발생할 수 있음.
+      // Android/iOS에서만 WebView 화면 표시.
+      home: kIsWeb ? const _WebUnsupportedPage() : const VoltUpWebViewPage(),
+    );
+  }
+}
+
+/// 웹 브라우저(Chrome 등)에서 실행 시 표시하는 안내 페이지
+/// - WebView는 모바일 전용이므로 웹에서는 안내만 표시하여 타임아웃 방지
+class _WebUnsupportedPage extends StatelessWidget {
+  const _WebUnsupportedPage();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.phone_android, size: 80, color: Colors.grey.shade400),
+                const SizedBox(height: 24),
+                Text(
+                  '이 앱은 Android 또는 iOS에서 실행해 주세요.',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: Colors.grey.shade700,
+                        height: 1.4,
+                      ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Chrome 등 웹 브라우저에서는 WebView를 지원하지 않습니다.',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Colors.grey.shade600,
+                      ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
